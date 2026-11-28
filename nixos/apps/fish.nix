@@ -47,7 +47,7 @@ in
 
   # ── Environment variables ──────────────────────────────────────
   home.sessionVariables = {
-    FILE_MANAGER = "nautilus";
+    FILE_MANAGER = "luciole";
     BROWSER = "xdg-open";
     BU_CDP_URL = "http://127.0.0.1:9222";
     CARAPACE_BRIDGES = "zsh,fish,bash";

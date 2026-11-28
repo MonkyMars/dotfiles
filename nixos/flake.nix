@@ -34,6 +34,7 @@
     };
 
     noctalia.url = "github:noctalia-dev/noctalia";
+    luciole.url = "github:noctalia-dev/luciole";
 
     noctalia-greeter = {
       url = "github:noctalia-dev/noctalia-greeter";
@@ -56,6 +57,7 @@
     nix-index-database,
     helium,
     noctalia,
+    luciole,
     noctalia-greeter,
     hermes-agent,
     nix-cachyos-kernel,
@@ -124,6 +126,7 @@
               noctalia.homeModules.default
               hermes-agent.homeManagerModules.default
               zapfast.homeManagerModules.default
+              luciole.homeModules.default
             ];
           };
         }

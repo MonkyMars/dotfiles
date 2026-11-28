@@ -25,7 +25,6 @@
     btop
     mpv
     feh
-    nautilus
 
     rustc
     cargo
@@ -37,6 +36,8 @@
     gelly
 
     moonlight-qt
+    obs-studio
+    transmission_4-gtk
 
     python313
     go
@@ -77,7 +78,7 @@
   programs.zapfast.enable = true;
   programs.helium.enable = true;
   programs.noctalia.enable = true;
-
+  programs.luciole.enable = true;
   programs.starship.enable = true;
 
   programs.neovim = {
@@ -94,6 +95,18 @@
       email = "levinoppers@proton.me";
     };
   };
+
+  xdg.portal = {
+     enable = true;
+     extraPortals = [
+       inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+       pkgs.xdg-desktop-portal-gtk
+     ];
+     config.common = {
+       default = [ "gtk" ];
+       "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
+     };
+   };
 
   home.file = {
     ".config/atuin".source =

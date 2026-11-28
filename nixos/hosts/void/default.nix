@@ -3,7 +3,7 @@
 {
   imports = [
     ./hardware-configuration.nix
-#    ./sunshine-headless.nix
+    ./sunshine-headless.nix
   ];
 
   environment.systemPackages = [ pkgs.sbctl pkgs.ddcutil ];
@@ -33,14 +33,18 @@
     in {
       Type = "oneshot";
       ExecStartPre = "${pkgs.coreutils}/bin/sleep 3";
-      ExecStart = [
-        "${openrgb} --device 0 --mode static --color 000000"
-        "${openrgb} --device 1 --zone 0 --size 30 --zone 1 --size 30 --mode direct --color 000000"
-      ];
+      # No --device: applies to every detected controller (currently just the GPU)
+      ExecStart = "${openrgb} --mode static --color 000000";
     };
   };
 
+  services.greetd.settings.initial_session = {
+  	command = "niri-session";
+  	user = "monky";
+  };
+
   networking.hostName = "void";
+  networking.firewall.interfaces."docker0".allowedTCPPorts = [ 1234 ];
 
   boot.loader.limine.secureBoot.enable = true;
   boot.loader.limine.extraEntries = ''
