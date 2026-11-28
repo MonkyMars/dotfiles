@@ -87,7 +87,7 @@ binds {
     Mod+B hotkey-overlay-title="Default Web Browser: Open" { spawn "helium"; }
     Mod+D hotkey-overlay-title="Serein" { spawn "serein"; }
     Mod+M hotkey-overlay-title="Luciole" { spawn "luciole"; }
-    Mod+S hotkey-overlay-title="Gelly" { spawn "gelly"; }
+    Mod+S hotkey-overlay-title="Spotifast" { spawn "spotifast"; }
     Mod+G hotkey-overlay-title="Game launcher" { spawn "kitty" "--class" "game-launcher" "--title" "game-launcher.sh" "-e" "/home/monky/dotfiles/scripts/game-launcher.sh"; }
     Mod+J hotkey-overlay-title="Open Jellyfin Desktop" { spawn "flatpak" "run" "org.jellyfin.JellyfinDesktop"; }
     Mod+O hotkey-overlay-title="Launch Trilium" { spawn "flatpak" "run" "org.triliumnotes.Trilium"; }
