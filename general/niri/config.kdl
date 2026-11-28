@@ -14,6 +14,7 @@ environment
 include optional=true "noctalia.kdl"
 
 spawn-at-startup "noctalia"
+spawn-at-startup "wayscriber" "--daemon"
 
 include "noctalia/alttab.kdl"
 include "noctalia/binds.kdl"

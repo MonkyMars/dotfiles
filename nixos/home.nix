@@ -50,11 +50,13 @@
 
     onlyoffice-desktopeditors
     jetbrains.idea
+    wayscriber
 
     prusa-slicer
 
     # Serein
     inputs.serein.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.spotifast.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   home.file."nas".source =
@@ -96,17 +98,25 @@
     };
   };
 
+  programs.foot = {
+    enable = true;
+    server.enable = true;
+  };
+
   xdg.portal = {
-     enable = true;
-     extraPortals = [
-       inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
-       pkgs.xdg-desktop-portal-gtk
-     ];
-     config.common = {
-       default = [ "gtk" ];
-       "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
-     };
-   };
+    enable = true;
+    extraPortals = [
+      inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+      pkgs.xdg-desktop-portal-gnome
+      pkgs.xdg-desktop-portal-gtk
+    ];
+    config.common = {
+      default = [ "gnome" "gtk" ];
+      "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
+      "org.freedesktop.impl.portal.Access" = [ "gtk" ];
+      "org.freedesktop.impl.portal.Notification" = [ "gtk" ];
+    };
+  };
 
   home.file = {
     ".config/atuin".source =
@@ -124,6 +134,10 @@
     ".config/kitty".source =
       config.lib.file.mkOutOfStoreSymlink
         "${config.home.homeDirectory}/dotfiles/general/kitty";
+
+    ".config/foot".source =
+      config.lib.file.mkOutOfStoreSymlink
+        "${config.home.homeDirectory}/dotfiles/general/foot";
 
     ".config/niri".source =
       config.lib.file.mkOutOfStoreSymlink

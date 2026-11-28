@@ -22,7 +22,10 @@ overview {
     }
 }
 
-window-rule { draw-border-with-background false; clip-to-geometry true; }
+window-rule {
+    draw-border-with-background false;
+    clip-to-geometry true;
+}
 
 
 layer-rule {
@@ -34,8 +37,8 @@ layer-rule {
 layer-rule {
     match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
     background-effect {
-        xray false
-        // blur false   // uncomment for plain transparency with no blur
+        xray true
+        blur true
     }
 }
 

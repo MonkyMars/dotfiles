@@ -20,6 +20,10 @@
 
   programs.fish.enable = true;
 
+
+  # FONTSSSS
+  fonts.packages = [ pkgs.nerd-fonts.symbols-only ];
+
   # Secrets (sops-nix): encrypted in the repo, decrypted at activation
   sops = {
     defaultSopsFile = ./secrets/secrets.yaml;
@@ -84,12 +88,15 @@
     maxGenerations = 10;
   };
 
+  programs.nix-ld.enable = true;
+
   boot.loader.efi.canTouchEfiVariables = true;
 
   # Faster gpu init on boot
   hardware.amdgpu.initrd.enable = true;
 
   networking.networkmanager.enable = true;
+  networking.firewall.allowedUDPPorts = [ 5353 ];
 
   time.timeZone = "Europe/Amsterdam";
 

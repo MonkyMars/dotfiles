@@ -1,14 +1,19 @@
 binds {
-    // System: screenshots, audio, brightness, and session controls
-    Ctrl+Home hotkey-overlay-title="Screenshot: Window" { spawn "noctalia" "msg" "screenshot-fullscreen"; }
+    // System: screenshots, audio, brightness, media, and session controls
+    Print hotkey-overlay-title="Screenshot: Screen" { spawn "noctalia" "msg" "screenshot-fullscreen"; }
     Mod+Shift+S hotkey-overlay-title="Screenshot: Region" { spawn "noctalia" "msg" "screenshot-region"; }
-    Print hotkey-overlay-title="Screenshot: Window" { spawn "noctalia" "msg" "screenshot-fullscreen"; }
-    XF86AudioLowerVolume hotkey-overlay-title="Volume Down (5%)" { spawn "noctalia" "msg" "volume-down" "5"; }
-    XF86AudioMute hotkey-overlay-title="Volume Mute Toggle" { spawn "noctalia" "msg" "volume-mute"; }
-    XF86AudioRaiseVolume hotkey-overlay-title="Volume Up (5%)" { spawn "noctalia" "msg" "volume-up" "5"; }
-    XF86Launch6 hotkey-overlay-title="Microphone Mute Toggle" { spawn "noctalia" "msg" "mic-mute"; }
-    XF86MonBrightnessDown hotkey-overlay-title="Brightness Down (5%)" { spawn "noctalia" "msg" "brightness-down" "5"; }
-    XF86MonBrightnessUp hotkey-overlay-title="Brightness Up (5%)" { spawn "noctalia" "msg" "brightness-up" "5"; }
+    XF86AudioLowerVolume allow-when-locked=true hotkey-overlay-title="Volume Down (5%)" { spawn "noctalia" "msg" "volume-down" "5"; }
+    XF86AudioMute allow-when-locked=true hotkey-overlay-title="Volume Mute Toggle" { spawn "noctalia" "msg" "volume-mute"; }
+    XF86AudioRaiseVolume allow-when-locked=true hotkey-overlay-title="Volume Up (5%)" { spawn "noctalia" "msg" "volume-up" "5"; }
+    XF86Launch6 allow-when-locked=true hotkey-overlay-title="Microphone Mute Toggle" { spawn "noctalia" "msg" "mic-mute"; }
+    XF86MonBrightnessDown allow-when-locked=true hotkey-overlay-title="Brightness Down (5%)" { spawn "noctalia" "msg" "brightness-down" "5"; }
+    XF86MonBrightnessUp allow-when-locked=true hotkey-overlay-title="Brightness Up (5%)" { spawn "noctalia" "msg" "brightness-up" "5"; }
+    XF86AudioPlay allow-when-locked=true hotkey-overlay-title="Media: Play/Pause" { spawn "playerctl" "play-pause"; }
+    XF86AudioNext allow-when-locked=true hotkey-overlay-title="Media: Next" { spawn "playerctl" "next"; }
+    XF86AudioPrev allow-when-locked=true hotkey-overlay-title="Media: Previous" { spawn "playerctl" "previous"; }
+
+    // Escape hatch for games that grab the keyboard
+    Mod+Escape allow-inhibiting=false hotkey-overlay-title="Toggle Shortcut Inhibit" { toggle-keyboard-shortcuts-inhibit; }
 
     // Workspaces
     Mod+1 { focus-workspace 1; }
@@ -29,8 +34,11 @@ binds {
     Mod+Shift+7 { move-column-to-workspace 7; }
     Mod+Shift+8 { move-column-to-workspace 8; }
     Mod+Shift+9 { move-column-to-workspace 9; }
+    Mod+Page_Down { focus-workspace-down; }
+    Mod+Page_Up { focus-workspace-up; }
+    Mod+Tab hotkey-overlay-title="Previous Workspace" { focus-workspace-previous; }
 
-    // Navigation
+    // Navigation (scroll)
     Mod+Ctrl+WheelScrollDown cooldown-ms=100 { move-column-to-workspace-down; }
     Mod+Ctrl+WheelScrollUp cooldown-ms=100 { move-column-to-workspace-up; }
     Mod+Shift+TouchpadScrollDown cooldown-ms=150 { move-column-to-workspace-down; }
@@ -43,34 +51,46 @@ binds {
     Mod+WheelScrollUp cooldown-ms=100 { focus-workspace-up; }
 
     // Window and column management
-    Mod+A hotkey-overlay-title="Set Column Width" { set-column-width "-10%"; }
-    Alt+Tab { spawn-sh "noctalia msg window-switcher hold"; }
+    Alt+Tab hotkey-overlay-title="Window Switcher" { spawn-sh "noctalia msg window-switcher hold"; }
+    Mod+Left hotkey-overlay-title="Focus Left" { focus-column-left; }
+    Mod+Right hotkey-overlay-title="Focus Right" { focus-column-right; }
+    Mod+Up hotkey-overlay-title="Focus Up" { focus-window-up; }
+    Mod+Down hotkey-overlay-title="Focus Down" { focus-window-down; }
+    Mod+Home hotkey-overlay-title="Focus First Column" { focus-column-first; }
+    Mod+End hotkey-overlay-title="Focus Last Column" { focus-column-last; }
+    Mod+Shift+Left hotkey-overlay-title="Move Column Left" { move-column-left; }
+    Mod+Shift+Right hotkey-overlay-title="Move Column Right" { move-column-right; }
+    Mod+Shift+Up hotkey-overlay-title="Move Window Up" { move-window-up; }
+    Mod+Shift+Down hotkey-overlay-title="Move Window Down" { move-window-down; }
     Mod+BracketLeft hotkey-overlay-title="Consume/Expel Left" { consume-or-expel-window-left; }
     Mod+BracketRight hotkey-overlay-title="Consume/Expel Right" { consume-or-expel-window-right; }
-    Mod+E hotkey-overlay-title="Set Column Width" { set-column-width "+10%"; }
+    Mod+A hotkey-overlay-title="Column Narrower" { set-column-width "-10%"; }
+    Mod+E hotkey-overlay-title="Column Wider" { set-column-width "+10%"; }
+    Mod+R hotkey-overlay-title="Cycle Column Width" { switch-preset-column-width; }
+    Mod+Shift+R hotkey-overlay-title="Cycle Window Height" { switch-preset-window-height; }
     Mod+F hotkey-overlay-title="Maximize Column" { maximize-column; }
-    Mod+Left hotkey-overlay-title="Focus Left" { focus-column-left; }
-    Mod+Q hotkey-overlay-title="Close Window" { close-window; }
-    Mod+Right hotkey-overlay-title="Focus Right" { focus-column-right; }
+    Mod+Ctrl+F hotkey-overlay-title="Expand Column to Fill" { expand-column-to-available-width; }
     Mod+Shift+F hotkey-overlay-title="Fullscreen" { fullscreen-window; }
     Mod+T hotkey-overlay-title="Toggle Floating" { toggle-window-floating; }
+    Mod+Q hotkey-overlay-title="Close Window" { close-window; }
     Mod+Shift+E hotkey-overlay-title="Quit Niri" { quit; }
+    Mod+Shift+Slash hotkey-overlay-title="Show Hotkeys" { show-hotkey-overlay; }
 
     // Noctalia controls
-    Mod+B hotkey-overlay-title="Default Web Browser: Open" { spawn-sh "gtk-launch $(xdg-settings get default-web-browser)"; }
     Mod+C hotkey-overlay-title="Clipboard: Toggle" { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
-    Mod+L hotkey-overlay-title="Power Menu: Open" { spawn-sh "noctalia msg session lock"; }
-    Mod+Tab { spawn-sh "noctalia msg window-switcher hold"; }
-    Mod+Z { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
+    Mod+L hotkey-overlay-title="Lock Screen" { spawn-sh "noctalia msg session lock"; }
+    Mod+Z hotkey-overlay-title="Control Center" { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
     Mod+space hotkey-overlay-title="Default Launcher: Toggle" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
 
     // Applications
-    Mod+D { spawn "serein"; }
+    Mod+Return hotkey-overlay-title="Terminal" { spawn "footclient"; }
+    Mod+B hotkey-overlay-title="Default Web Browser: Open" { spawn "helium"; }
+    Mod+D hotkey-overlay-title="Serein" { spawn "serein"; }
+    Mod+M hotkey-overlay-title="Luciole" { spawn "luciole"; }
+    Mod+S hotkey-overlay-title="Gelly" { spawn "gelly"; }
     Mod+G hotkey-overlay-title="Game launcher" { spawn "kitty" "--class" "game-launcher" "--title" "game-launcher.sh" "-e" "/home/monky/dotfiles/scripts/game-launcher.sh"; }
     Mod+J hotkey-overlay-title="Open Jellyfin Desktop" { spawn "flatpak" "run" "org.jellyfin.JellyfinDesktop"; }
-    Mod+O hotkey-overlay-title="Launch Trilium" { spawn-sh "flatpak run org.triliumnotes.Trilium"; }
-    Mod+Return { spawn "gtk-launch" "kitty"; }
-    Mod+S { spawn "gelly"; }
+    Mod+O hotkey-overlay-title="Launch Trilium" { spawn "flatpak" "run" "org.triliumnotes.Trilium"; }
     Mod+Shift+X hotkey-overlay-title="Package helper" { spawn "kitty" "--class" "package-helper" "-e" "/home/monky/dotfiles/scripts/package-helper.sh"; }
     Mod+P hotkey-overlay-title="Toggle Overview" { toggle-overview; }
     Mod+X hotkey-overlay-title="Toggle Overview" { toggle-overview; }

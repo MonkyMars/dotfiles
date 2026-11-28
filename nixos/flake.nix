@@ -33,6 +33,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    spotifast = {
+      url = "github:crmne/spotifast";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     noctalia.url = "github:noctalia-dev/noctalia";
     luciole.url = "github:noctalia-dev/luciole";
 
@@ -63,6 +68,7 @@
     nix-cachyos-kernel,
     nix-flatpak,
     zapfast,
+    spotifast,
     ...
   }:
 
