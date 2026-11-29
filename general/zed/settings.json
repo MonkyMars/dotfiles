@@ -32,8 +32,8 @@
     "hermes-agent": {
       "default_config_options": {
         "reasoning_effort": "medium",
-        "model": "lmstudio:Jarvis",
-        "edit_approval_policy": "workspace_session"
+        "model": "lmstudio:ornith-1.5-35b-a3b-apex-mtp",
+        "edit_approval_policy": "session"
       },
       "type": "custom",
       "command": "/etc/profiles/per-user/monky/bin/hermes",

@@ -114,14 +114,15 @@ transition = [ "disc", "fade", "wipe", "zoom" ]
 transition_duration = 1000
 
 [lockscreen_widgets]
-enabled = false
+enabled = true
 schema_version = 2
 widget_order = [
     "lockscreen-login-box@eDP-1",
     "lockscreen-login-box@winit",
     "lockscreen-login-box@DP-1",
     "lockscreen-login-box@DP-2",
-    "lockscreen-login-box@HDMI-A-2"
+    "lockscreen-login-box@HDMI-A-2",
+    "lockscreen-widget-0000000000000001"
 ]
 
     [lockscreen_widgets.grid]
@@ -274,6 +275,23 @@ widget_order = [
         show_unlock_hint = true
         show_weather = true
 
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
+    box_height = 400.0
+    box_width = 848.0
+    cx = 1280.0
+    cy = 392.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
+        background_color = "primary"
+        background_opacity = 0.0
+        center_text = true
+        shadow = false
+
 [notification]
 background_opacity = 0.44999998994171619
 colorize_icons = true
@@ -334,10 +352,12 @@ source = "wallpaper"
 wallpaper_scheme = "soft"
 
     [theme.templates]
-    builtin_ids = [ "btop", "gtk3", "gtk4", "ghostty", "kcolorscheme", "kitty", "niri", "qt", "umbriel" ]
+    builtin_ids = [ "btop", "foot", "gtk3", "gtk4", "ghostty", "kcolorscheme", "kitty", "luciole", "niri", "qt" ]
     community_ids = [
         "feishin",
+        "spotifast",
         "ungoogled-chromium",
+        "zapfast",
         "lazyvim",
         "neovim",
         "zed",
@@ -345,9 +365,9 @@ wallpaper_scheme = "soft"
         "prismlauncher",
         "steam",
         "obs",
-        "zellij",
         "starship",
-        "yazi"
+        "yazi",
+        "zellij"
     ]
 
 [wallpaper]
