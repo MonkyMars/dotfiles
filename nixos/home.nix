@@ -52,7 +52,7 @@
     jetbrains.idea
     wayscriber
 
-    prusa-slicer
+    bambu-studio
 
     # Serein
     inputs.serein.packages.${pkgs.stdenv.hostPlatform.system}.default
