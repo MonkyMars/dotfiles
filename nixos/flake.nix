@@ -13,6 +13,8 @@
       url = "github:ViceVerse-cz/Serein";
     };
 
+    ableton-linux.url = "github:shibco/ableton-linux";
+
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -59,6 +61,7 @@
     nixpkgs,
     home-manager,
     sops-nix,
+    ableton-linux,
     nix-index-database,
     helium,
     noctalia,
@@ -75,6 +78,11 @@
   let
     mkHost = name: nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
+
+      # Pass all flake inputs to NixOS modules
+      specialArgs = {
+        inherit inputs;
+      };
 
       modules = [
         ./configuration.nix
@@ -97,6 +105,56 @@
           boot.kernelPackages =
             pkgs.cachyosKernels.linuxPackages-cachyos-latest-zen4;
         })
+
+        # Ableton Linux
+        ({ pkgs, inputs, ... }:
+          let
+            system = pkgs.stdenv.hostPlatform.system;
+
+            abletonPackage =
+              inputs.ableton-linux.packages.${system}.default;
+
+            setupPrefix =
+              inputs.ableton-linux.apps.${system}.setup-prefix.program;
+
+            setupOnce = pkgs.writeShellScript "ableton-setup-once" ''
+              set -euo pipefail
+
+              marker="$HOME/.local/state/ableton-linux/setup-complete"
+
+              if [ -e "$marker" ]; then
+                exit 0
+              fi
+
+              mkdir -p "$(dirname "$marker")"
+
+              ${setupPrefix}
+
+              touch "$marker"
+            '';
+          in
+          {
+            environment.systemPackages = [
+              abletonPackage
+            ];
+
+            systemd.user.services.ableton-prefix-setup = {
+              description = "Initialize Ableton Live Wine prefix";
+
+              wantedBy = [ "default.target" ];
+
+              unitConfig = {
+                ConditionPathExistsGlob = "%h/Proprietary/*.zip";
+              };
+
+              serviceConfig = {
+                Type = "oneshot";
+                Environment = "ABLETON_LIVE_AUTOINSTALL=1";
+                ExecStart = setupOnce;
+              };
+            };
+          }
+        )
 
         # micro:bit v2 udev rules
         ({ pkgs, ... }: {

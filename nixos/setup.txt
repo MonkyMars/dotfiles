@@ -1,0 +1,2 @@
+nix run github:shibco/ableton-linux#setup-prefix \
+  --set-env-var ABLETON_LIVE_AUTOINSTALL 1

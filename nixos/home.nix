@@ -10,22 +10,34 @@
   home.homeDirectory = "/home/monky";
 
   home.packages = with pkgs; [
-    vesktop
+    # System
     zed-editor
     kitty
     alacritty
     eza
     fastfetch
     gtk3
+    btop
+    file
+    ncdu
+    dysk
+
+    # Gaming packages
     heroic
     prismlauncher
     mangohud
     gamescope
     protonup-qt
-    btop
+    umu-launcher
+
+    # File opener
     mpv
     feh
 
+    # Music
+    gelly
+
+    # Coding
     rustc
     cargo
     rustfmt
@@ -33,30 +45,28 @@
     rust-analyzer
     arduino-ide
     gh
-    gelly
-
-    moonlight-qt
-    obs-studio
-    transmission_4-gtk
-
     python313
     go
     gopls
     bun
-    umu-launcher
-    file
-    ncdu
-    dysk
 
+    # Coding apps
     onlyoffice-desktopeditors
     jetbrains.idea
     wayscriber
 
+    # Video and Downloads
+    moonlight-qt
+    obs-studio
+    transmission_4-gtk
+
+    # 3D printer
     bambu-studio
 
-    # Serein
+    # Apps
     inputs.serein.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.spotifast.packages.${pkgs.stdenv.hostPlatform.system}.default
+    vesktop
   ];
 
   home.file."nas".source =

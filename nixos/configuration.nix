@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ inputs, config, pkgs, ... }:
 
 {
   nix.settings = {
@@ -113,6 +113,7 @@
     LC_TIME = "nl_NL.UTF-8";
   };
 
+  services.envfs.enable = true;
   services.xserver.enable = true;
   services.espanso = {
     enable = true;
@@ -203,6 +204,7 @@
     stdenv.cc.cc.lib
     ffmpeg
     usbutils
+    inputs.ableton-linux.packages.x86_64-linux.default
   ];
 
   # Do not change this after the initial install
