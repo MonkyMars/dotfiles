@@ -5,9 +5,9 @@ colorize_icons = true
 enabled = true
 
 [bar.default]
-background_opacity = 0.44999998994171619
+background_opacity = 0.29999999329447746
 capsule_fill = "shadow"
-capsule_opacity = 0.22999999485909939
+capsule_opacity = 0.2299999948590994
 center = [ "clock", "date" ]
 end = [ "status", "mini-docker", "network", "battery", "session" ]
 margin_ends = 0
@@ -76,7 +76,7 @@ widget_order = [ "desktop-widget-0000000000000001" ]
 
 [dock]
 active_scale = 1.1000000163912773
-background_opacity = 0.44999998994171619
+background_opacity = 0.29999999329447746
 border_width = 0.5
 colorize_icons = true
 concave_edge_corners = false
@@ -249,11 +249,11 @@ widget_order = [
     [lockscreen_widgets.widget."lockscreen-login-box@winit"]
     box_height = 196.0
     box_width = 810.0
-    cx = 640.0
-    cy = 618.0
+    cx = 637.0
+    cy = 1079.9549560546875
     output = "winit"
-    placement_height = 800.0
-    placement_width = 1280.0
+    placement_height = 1398.0
+    placement_width = 1274.0
     rotation = 0.0
     type = "login_box"
 
@@ -293,12 +293,13 @@ widget_order = [
         shadow = false
 
 [notification]
-background_opacity = 0.44999998994171619
+background_opacity = 0.29999999329447746
 colorize_icons = true
+layer = "top"
 position = "bottom_right"
 
 [osd]
-background_opacity = 0.44999998994171619
+background_opacity = 0.29999999329447746
 orientation = "vertical"
 position = "center_right"
 position_vertical = "center_right"
@@ -308,7 +309,7 @@ enabled = [ "8bury/mini-docker", "davemhammer/tailscale" ]
 
 [shell]
 app_icon_color = "primary"
-avatar_path = "/home/monky/monky.webp"
+avatar_path = "/home/monky/dotfiles/wallpapers/ball.jpg"
 corner_radius_scale = 0.0
 niri_overview_type_to_launch_enabled = true
 panel_anchor_bar = "default"
@@ -318,6 +319,9 @@ screen_time_colorize_icons = true
 settings_window_translucent = true
 umbriel_overview_close_on_launch_enabled = true
 umbriel_overview_type_to_launch_enabled = true
+
+    [shell.animation]
+    speed = 0.800000011920929
 
     [shell.greeter_sync]
     auto_sync = true
@@ -333,6 +337,7 @@ umbriel_overview_type_to_launch_enabled = true
     clipboard_placement = "attached"
     launcher_placement = "attached"
     polkit_placement = "attached"
+    transparency_mode = "glass"
 
     [shell.screenshot]
     confirm_region = true
@@ -348,15 +353,19 @@ enabled = true
 builtin = "Noctalia"
 community_palette = "Oxocarbon"
 mode = "dark"
+pure_black_dark = true
 source = "wallpaper"
 wallpaper_scheme = "soft"
 
     [theme.templates]
     builtin_ids = [ "btop", "foot", "gtk3", "gtk4", "ghostty", "kcolorscheme", "kitty", "luciole", "niri", "qt" ]
     community_ids = [
+        "hermes",
         "feishin",
         "spotifast",
         "ungoogled-chromium",
+        "discord",
+        "serein",
         "zapfast",
         "lazyvim",
         "neovim",
@@ -364,6 +373,7 @@ wallpaper_scheme = "soft"
         "heroiclauncher",
         "prismlauncher",
         "steam",
+        "fastfetch",
         "obs",
         "starship",
         "yazi",
@@ -375,19 +385,19 @@ directory = "/home/monky/dotfiles/wallpapers"
 fill_color = "primary"
 
     [wallpaper.default]
-    path = "/home/monky/dotfiles/wallpapers/train-sideview.png"
+    path = "/home/monky/dotfiles/wallpapers/satrun.png"
 
     [wallpaper.last]
-    path = "/home/monky/dotfiles/wallpapers/train-sideview.png"
+    path = "/home/monky/dotfiles/wallpapers/satrun.png"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/monky/dotfiles/wallpapers/train-sideview.png"
+    path = "/home/monky/dotfiles/wallpapers/satrun.png"
 
     [wallpaper.monitors.DP-2]
-    path = "/home/monky/dotfiles/wallpapers/train-sideview.png"
+    path = "/home/monky/dotfiles/wallpapers/satrun.png"
 
     [wallpaper.monitors.HDMI-A-2]
-    path = "/home/monky/dotfiles/wallpapers/train-sideview.png"
+    path = "/home/monky/dotfiles/wallpapers/satrun.png"
 
     [wallpaper.monitors.eDP-1]
     path = "/home/monky/dotfiles/wallpapers/train-sideview.png"
@@ -423,5 +433,5 @@ colorize_icons = true
 active_pill_size = 2.25
 colorize_icons = true
 hide_when_empty = true
-scale = 1.1000000000000001
+scale = 1.1
 urgent_color = "secondary"
