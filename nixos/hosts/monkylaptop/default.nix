@@ -5,6 +5,13 @@
     ./hardware-configuration.nix
   ];
 
+  environment.etc."libinput/local-overrides.quirks".text = ''
+    [keyd virtual keyboard]
+    MatchUdevType=keyboard
+    MatchName=keyd virtual keyboard
+    AttrKeyboardIntegration=internal
+  '';
+
   networking.hostName = "monkylaptop";
 
   boot.loader.limine.maxGenerations = lib.mkForce 2;
