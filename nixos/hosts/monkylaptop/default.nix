@@ -5,6 +5,7 @@
     ./hardware-configuration.nix
   ];
 
+  # This fixes the trackpad issue while typing.
   environment.etc."libinput/local-overrides.quirks".text = ''
     [keyd virtual keyboard]
     MatchUdevType=keyboard

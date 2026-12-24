@@ -156,7 +156,7 @@
       ids = [ "*" ];
 
       settings.main.capslock = "~";
-      settings.control.backspace = "delete";
+      settings.alt.backspace = "delete";
     };
   };
 
