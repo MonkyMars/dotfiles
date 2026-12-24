@@ -41,7 +41,7 @@ in
 
     # File opener
     mpv
-    feh
+    imv
 
     # Music
     gelly
@@ -58,7 +58,6 @@ in
     go
     gopls
     bun
-    nil
     nixd
     docker-compose
 
@@ -72,9 +71,6 @@ in
     moonlight-qt
     obs-studio
     transmission_4-gtk
-
-    # 3D printer
-    bambu-studio
 
     # Apps
     inputs.serein.packages.${system}.default

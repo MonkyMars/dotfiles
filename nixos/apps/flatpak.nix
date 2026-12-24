@@ -16,6 +16,7 @@
       "org.triliumnotes.Trilium"
       "org.openrgb.OpenRGB"
       "dev.vencord.Vesktop"
+      "com.bambulab.BambuStudio"
     ];
 
     # Remove Flatpak apps that aren't declared above.
