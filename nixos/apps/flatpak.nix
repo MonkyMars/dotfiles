@@ -15,6 +15,7 @@
       "ai.lmstudio.lm-studio"
       "org.triliumnotes.Trilium"
       "org.openrgb.OpenRGB"
+      "dev.vencord.Vesktop"
     ];
 
     # Remove Flatpak apps that aren't declared above.

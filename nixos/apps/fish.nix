@@ -64,7 +64,11 @@ in
   ];
 
   # ── Declarative tool integrations (fish integration is on by default) ─
-  programs.starship.enable = true;
+  # Tide is the fish prompt; Starship stays for other shells
+  programs.starship = {
+    enable = true;
+    enableFishIntegration = false;
+  };
   programs.zoxide.enable = true;
   programs.atuin.enable = true;
   programs.carapace.enable = true;
@@ -111,6 +115,7 @@ in
 
     # Plugins packaged by nixpkgs
     plugins = [
+      { name = "tide"; src = pkgs.fishPlugins.tide.src; }                           # prompt
       { name = "done"; src = pkgs.fishPlugins.done.src; }                           # notify when long commands finish
       { name = "autopair"; src = pkgs.fishPlugins.autopair.src; }                   # auto-close brackets and quotes
       { name = "puffer"; src = pkgs.fishPlugins.puffer.src; }                       # !! and !$ expansion
@@ -174,6 +179,12 @@ in
 
     # ── Functions ────────────────────────────────────────────────
     functions = {
+      # Last argument of the previous command, used by the `$_` abbreviation
+      _last_arg = ''
+        echo -- $history[1] | read --local --list --tokenize tokens
+        string escape -- $tokens[-1]
+      '';
+
       fish_user_key_bindings = ''
              bind \t _fifc
            '';
@@ -309,8 +320,31 @@ in
       # fzf-fish: don't bind Ctrl+R, so atuin keeps it
       fzf_configure_bindings --history=
 
+      # Tide prompt. To change it: run `tide configure`, press p, paste the new
+      # flags here. It is only re-applied when this list changes.
+      set -l tide_args --auto \
+        --style=Classic \
+        --prompt_colors='16 colors' \
+        --show_time='24-hour format' \
+        --classic_prompt_separators=Vertical \
+        --powerline_prompt_heads=Sharp \
+        --powerline_prompt_tails=Flat \
+        --powerline_prompt_style='Two lines, character and frame' \
+        --prompt_connection=Dotted \
+        --powerline_right_prompt_frame=No \
+        --prompt_spacing=Sparse \
+        --icons='Many icons' \
+        --transient=No
+      if test "$nix_tide_args" != "$tide_args"
+        tide configure $tide_args
+        and set -U nix_tide_args "$tide_args"
+      end
+
       # fifc: Ctrl+O in the Tab popup opens the file in Zed
       set -g fifc_editor zeditor
+
+      # $_ expands to the previous command's last argument, like in bash/zsh
+      abbr --add '$_' --position anywhere --function _last_arg
     '';
   };
 }

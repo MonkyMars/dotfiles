@@ -94,5 +94,5 @@ binds {
     Mod+Shift+X hotkey-overlay-title="Package helper" { spawn "kitty" "--class" "package-helper" "-e" "/home/monky/dotfiles/scripts/package-helper.sh"; }
     Mod+P hotkey-overlay-title="Toggle Overview" { toggle-overview; }
     Mod+X hotkey-overlay-title="Toggle Overview" { toggle-overview; }
-    Mod+Alt+A hotkey-overlay-title="Wayscriber" { spawn-sh "wayscriber --daemon-toggle"; }
+    Mod+Shift+A hotkey-overlay-title="Wayscriber" { spawn-sh "wayscriber --daemon-toggle"; }
 }

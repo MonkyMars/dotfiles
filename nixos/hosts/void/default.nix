@@ -23,6 +23,10 @@
     motherboard = "amd";   # loads i2c-piix4 for AMD boards (7800X3D)
   };
 
+  nixpkgs.config.permittedInsecurePackages = [
+    "radicle-node-1.10.3"
+  ];
+
   systemd.services.rgb-off = {
     description = "Turn off all RGB";
     wantedBy = [ "multi-user.target" "post-resume.target" ];
@@ -45,6 +49,7 @@
 
   networking.hostName = "void";
   networking.firewall.interfaces."docker0".allowedTCPPorts = [ 1234 ];
+  networking.firewall.allowedTCPPorts = [ 25565 ];
 
   boot.loader.limine.secureBoot.enable = true;
   boot.loader.limine.extraEntries = ''

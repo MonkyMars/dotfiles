@@ -1,5 +1,10 @@
-{ config, pkgs, inputs, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
+let
+  system = pkgs.stdenv.hostPlatform.system;
+  link = config.lib.file.mkOutOfStoreSymlink;
+  dotfiles = "${config.home.homeDirectory}/dotfiles/general";
+in
 {
   imports = [
     ./apps/fish.nix
@@ -21,6 +26,10 @@
     file
     ncdu
     dysk
+    fzf
+    fd
+    unzip
+    wl-clipboard
 
     # Gaming packages
     heroic
@@ -49,8 +58,12 @@
     go
     gopls
     bun
+    nil
+    nixd
+    docker-compose
 
     # Coding apps
+    kdePackages.kate
     onlyoffice-desktopeditors
     jetbrains.idea
     wayscriber
@@ -64,13 +77,10 @@
     bambu-studio
 
     # Apps
-    inputs.serein.packages.${pkgs.stdenv.hostPlatform.system}.default
-    inputs.spotifast.packages.${pkgs.stdenv.hostPlatform.system}.default
-    vesktop
+    inputs.serein.packages.${system}.default
+    inputs.spotifast.packages.${system}.default
+    discord # to be sure at least something works :)
   ];
-
-  home.file."nas".source =
-    config.lib.file.mkOutOfStoreSymlink "/mnt/nas/monky";
 
   home.sessionVariables = {
     NIXOS_OZONE_WL = "1";
@@ -79,7 +89,6 @@
   programs.atuin = {
     enable = true;
     enableFishIntegration = true;
-    package = pkgs.atuin;
   };
 
   programs.hermes-agent = {
@@ -116,7 +125,7 @@
   xdg.portal = {
     enable = true;
     extraPortals = [
-      inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+      inputs.luciole.packages.${system}.default
       pkgs.xdg-desktop-portal-gnome
       pkgs.xdg-desktop-portal-gtk
     ];
@@ -128,43 +137,20 @@
     };
   };
 
-  home.file = {
-    ".config/atuin".source =
-      config.lib.file.mkOutOfStoreSymlink
-        "${config.home.homeDirectory}/dotfiles/general/atuin";
+  home.file."nas".source = link "/mnt/nas/monky";
 
-    ".config/espanso".source =
-      config.lib.file.mkOutOfStoreSymlink
-        "${config.home.homeDirectory}/dotfiles/general/espanso";
-
-    ".config/fastfetch".source =
-      config.lib.file.mkOutOfStoreSymlink
-        "${config.home.homeDirectory}/dotfiles/general/fastfetch";
-
-    ".config/kitty".source =
-      config.lib.file.mkOutOfStoreSymlink
-        "${config.home.homeDirectory}/dotfiles/general/kitty";
-
-    ".config/foot".source =
-      config.lib.file.mkOutOfStoreSymlink
-        "${config.home.homeDirectory}/dotfiles/general/foot";
-
-    ".config/niri".source =
-      config.lib.file.mkOutOfStoreSymlink
-        "${config.home.homeDirectory}/dotfiles/general/niri";
-
-    ".config/noctalia".source =
-      config.lib.file.mkOutOfStoreSymlink
-        "${config.home.homeDirectory}/dotfiles/general/noctalia";
-
-    ".config/starship.toml".source =
-      config.lib.file.mkOutOfStoreSymlink
-        "${config.home.homeDirectory}/dotfiles/general/starship.toml";
-
-    ".config/zed".source =
-      config.lib.file.mkOutOfStoreSymlink
-        "${config.home.homeDirectory}/dotfiles/general/zed";
-  };
+  # Live-editable configs: ~/.config/<name> -> ~/dotfiles/general/<name>
+  xdg.configFile = lib.genAttrs [
+    "atuin"
+    "espanso"
+    "fastfetch"
+    "foot"
+    "kitty"
+    "niri"
+    "noctalia"
+    "starship.toml"
+    "zed"
+  ] (name: { source = link "${dotfiles}/${name}"; });
 
   home.stateVersion = "26.05";
 }

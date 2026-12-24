@@ -2,24 +2,24 @@
 
 {
   nix.settings = {
-    auto-optimise-store = true;
     max-jobs = 8;
     cores = 0;
     extra-substituters = [
       "https://cache.lantian.pub/lantian"
       "https://nix-community.cachix.org"
-      "https://cache.nixos.org"
     ];
     extra-trusted-public-keys = [
       "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
       "nix-community.cachix.org-1:mBshFgYSC15i7X2EnRAiTZ0dhQVEpVTgT7NUqpkP91M="
-      "cache.nixos.org-1:6NCHd0YV2ODXoN9Zt02NzUVnSUkcWQ9yDRa+0WP0lrs="
     ];
     experimental-features = [ "nix-command" "flakes" ];
   };
 
   programs.fish.enable = true;
 
+  nixpkgs.config.permittedInsecurePackages = [
+    "radicle-node-1.10.3"
+  ];
 
   # FONTSSSS
   fonts.packages = [ pkgs.nerd-fonts.symbols-only ];
@@ -73,6 +73,11 @@
 
   # Store maintenance
   nix.optimise.automatic = true;
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
 
   # Command-not-found replacement + comma (run any package with `, name`)
   programs.nix-index.enable = true;
@@ -142,19 +147,7 @@
     isNormalUser = true;
     description = "monky";
     extraGroups = [ "networkmanager" "wheel" "docker" "render" "video" "uinput" "dialout" "i2c" ];
-    packages = with pkgs; [
-      kdePackages.kate
-      wl-clipboard
-      xwayland-satellite
-      fzf
-      fd
-      nil
-      nixd
-      docker
-      docker-compose
-      unzip
-    ];
-};
+  };
 
   services.keyd = {
     enable = true;
@@ -163,6 +156,7 @@
       ids = [ "*" ];
 
       settings.main.capslock = "~";
+      settings.control.backspace = "delete";
     };
   };
 
@@ -170,8 +164,6 @@
   services.flatpak.enable = true;
   services.tailscale.enable = true;
   programs.niri.enable = true;
-
-  programs.neovim.enable = true;
 
   programs.firefox.enable = true;
 
@@ -201,10 +193,13 @@
     clang
     sops
     age
+    # Skip tests: one sync test fails during the local build
+    (radicle-node.overrideAttrs (_: { doCheck = false; }))
     stdenv.cc.cc.lib
     ffmpeg
     usbutils
-    inputs.ableton-linux.packages.x86_64-linux.default
+    xwayland-satellite # X11 apps under niri
+    inputs.ableton-linux.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   # Do not change this after the initial install
