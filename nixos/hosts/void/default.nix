@@ -4,6 +4,7 @@
   imports = [
     ./hardware-configuration.nix
     ./sunshine-headless.nix
+    ./minecraft.nix
   ];
 
   environment.systemPackages = [ pkgs.sbctl pkgs.ddcutil ];

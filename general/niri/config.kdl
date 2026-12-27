@@ -15,6 +15,9 @@ include optional=true "noctalia.kdl"
 
 spawn-at-startup "noctalia"
 spawn-at-startup "wayscriber" "--daemon"
+spawn-at-startup "spotifast"
+spawn-at-startup "vesktop"
+spawn-at-startup "zapfast"
 
 include "noctalia/alttab.kdl"
 include "noctalia/binds.kdl"

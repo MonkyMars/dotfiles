@@ -32,6 +32,17 @@ window-rule {
     default-window-height { fixed 920; }
 }
 
+window-rule {
+    match app-id=r#"^spotifast$"#
+    match app-id=r#"^dev\.vencord\.Vesktop$"#
+    open-on-workspace "5"
+}
+
+window-rule {
+    match app-id=r#"^zapfast$"#
+    open-on-workspace "6"
+}
+
 debug {
     // Allows notification actions and window activation from Noctalia.
     honor-xdg-activation-with-invalid-serial
