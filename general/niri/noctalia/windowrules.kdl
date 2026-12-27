@@ -13,6 +13,13 @@ window-rule {
 }
 
 window-rule {
+    match app-id="^imv$"
+    open-floating true
+    default-column-width { fixed 669; }
+    default-window-height { fixed 1238; }
+}
+
+window-rule {
     match app-id="chrome-nngceckbapebfimnlniiiahkandclblb-Default"
     open-floating true
     default-column-width { fixed 400; }

@@ -98,6 +98,13 @@ in
   programs.luciole.enable = true;
   programs.starship.enable = true;
 
+  programs.imv = {
+      enable = true;
+      settings.binds = {
+        "<Escape>" = "quit";
+      };
+    };
+
   programs.neovim = {
     enable = true;
     defaultEditor = true;
