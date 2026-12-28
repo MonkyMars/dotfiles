@@ -1,4 +1,4 @@
-{ inputs, config, pkgs, ... }:
+{ inputs, config, lib, pkgs, ... }:
 
 {
   nix.settings = {
@@ -166,6 +166,7 @@
   services.flatpak.enable = true;
   services.tailscale.enable = true;
   programs.niri.enable = true;
+  services.displayManager.defaultSession = lib.mkForce "niri";
 
   programs.firefox.enable = true;
 
